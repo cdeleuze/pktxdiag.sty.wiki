@@ -1,1 +1,119 @@
-Welcome to the pktxdiag.sty wiki!
+Here are a few examples of diagrams built with =pktxdiag.sty=.
+
+** The need for the TCP ~Time-Wait~ state
+
+#+BEGIN_SRC latex
+\begin{pktxdiag}[state offset=5mm,timer offset=2mm,timeri offset=3mm,width=2cm]
+
+
+                      \Bactionstate{close}{LastAck}
+                      \BAtimed{FIN}{3.5cm}{retrans}
+  \Astate{Closed}
+  \AB[late=3cm]{ACK}
+                      \Bwaittimer
+                      \BA[late=6cm,rnote=teuuh !,rnoteoffset=-1mm]{FIN}
+                      \Bstate{Closed}
+
+\later{2cm}
+  
+                      \Bactionstate{passive open}{Listen}
+  \Apause
+  \Aactionstate{active open}{SynSent}
+  \AB{SYN}
+                      \Bstate{SynRecvd}
+                      \BA{SYN-ACK}
+  \Astate{Established}
+  \AB{ACK}
+                      \Bstate{Established}
+  \Awaitlate
+  \Astate{CloseWait}
+  \AB{ACK}
+\end{pktxdiag}
+#+END_SRC
+
+[[/images/pictures-0.png]]
+
+** IPCP negociation
+
+#+BEGIN_SRC latex
+\begin{pktxdiag}[A,B,width=2.5cm, fade value=0.1, fade=b]
+  \AB[id=a,snote={IP: 0.0.0.0\\DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{req id=1}
+  \BA[id=b,snote={IP comp: VJ\\IP: 10.0.0.1}]{req id=1}
+  \AB[id=b,snote=IP comp: VJ]{rej id=1}
+  \BA[id=a,snote={DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{rej id=1}
+  \BA[id=b,snote=IP: 10.0.0.1]{req id=2}
+  \AB[id=a,snote=IP: 0.0.0.0]{req id=2}
+  \AB[id=b,snote=IP: 10.0.0.1]{ack id=2}
+  \BA[id=a,snote=IP: 10.67.15.36]{nak id=2}
+  \AB[id=a,snote=IP: 10.67.15.36]{req id=3}
+  \BA[id=a,snote=IP: 10.67.15.36]{ack id=3}
+\end{pktxdiag}
+#+END_SRC
+
+[[/images/pictures-1.png]]
+
+** Associating an IP address to its DNS resolver
+
+#+BEGIN_SRC latex
+  \begin{pktxdiag}[prop=0mm,reply delay=1cm, width=4cm,
+    entities={A/client under test,B/recursive resolver,C/myresolver
+      auth NS,D/myresolver HTTP server}]
+  \entityname{A}{client\\under test}
+  \entityname{B}{recursive\\resolver}
+  \entityname{C}{myresolver\\authoritative\\name server}
+  \entityname{D}{myresolver\\HTTP server}
+
+  \Xpause{A}
+  \frame[rnote={Generate a random\\target name}]{A}{D}{GET http://myrevolver.info}
+  \frame{D}{A}{307 Redirect Location http://tfme6e1sxk5t.target.myrevolver.info}
+  \Xpause{A}
+  \frame{A}{B}{DNS Query\\tfme6e1sxk5t.target.myrevolver.info\\IN AAAA / A ?}
+  \frame[rnote={Temporarily hold\\the source IP address\\of the
+    resolver\\and associate it with\\the target name}]{B}{C}{}
+  \Xpause{C}
+  \frame{C}{B}{DNS reply\\tfme6e1sxk5t.target.myrevolver.info\\IN AAAA / A HTTP\_SERVER\_ADDRESS}
+  \frame{B}{A}{}
+  \frame[rnote={Fetch the resolver\\address associated\\with the
+    target name}]{A}{D}{\texttt{GET
+    http://tfme6e1sxk5t.target.myrevolver.info/}}
+  \frame{D}{A}{200 Ok}
+\end{pktxdiag}
+#+END_SRC
+
+[[/images/pictures-2.png]]
+
+** SIP Session
+
+#+BEGIN_SRC latex
+\begin{pktxdiag}[width=4cm,reply delay=2mm,send delay=2mm,
+  entities={A/bsd-pc.cisco.com,B/cisco.com proxy,
+    C/princeton.edu proxy,D/llp-ph.cs.princeton.edu}]
+
+\derivestyle{big}{default}{latex-latex,line width=3mm}
+\derivestyle{def}{labeldefault}{sloped=false}
+\setflowstyle{big}{big}
+\setflowlabelstyle{main}{def}
+\frame{A}{B}{invite}
+\frame{B}{C}{invite}
+\frame{C}{D}{invite}
+\frame{B}{A}{100 trying}
+\frame{C}{B}{100 trying}
+\frame{D}{C}{100 trying}
+\Xpause{D}
+\frame{D}{C}{180 ringing}
+\frame{C}{B}{180 ringing}
+\frame{B}{A}{180 ringing}
+\Xpause{D}
+\frame{D}{C}{200 OK}
+\frame{C}{B}{200 OK}
+\frame{B}{A}{200 OK}
+\frame{A}{D}{ACK}
+\Xpause{D}
+\frame[id=big,prop=0cm]{D}{A}{Media}
+\Xpause{D}
+\frame{D}{A}{BYE}
+\frame{A}{D}{200 OK}
+\end{pktxdiag}
+#+END_SRC
+
+[[/images/pictures-3.png]]
