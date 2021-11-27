@@ -11,7 +11,7 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
   \Astate{Closed}
   \AB[late=3cm]{ACK}
                       \Bwaittimer
-                      \BA[late=6cm,rnote=teuuh !,rnoteoffset=-1mm]{FIN}
+                      \BA[late=6cm,rnote=oops!,rnoteoffset=-1mm]{FIN}
                       \Bstate{Closed}
 
 \later{2cm}
@@ -37,16 +37,16 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
 
 #+BEGIN_SRC latex
 \begin{pktxdiag}[A,B,width=2.5cm, fade value=0.1, fade=b]
-  \AB[id=a,snote={IP: 0.0.0.0\\DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{req id=1}
-  \BA[id=b,snote={IP comp: VJ\\IP: 10.0.0.1}]{req id=1}
-  \AB[id=b,snote=IP comp: VJ]{rej id=1}
-  \BA[id=a,snote={DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{rej id=1}
-  \BA[id=b,snote=IP: 10.0.0.1]{req id=2}
-  \AB[id=a,snote=IP: 0.0.0.0]{req id=2}
-  \AB[id=b,snote=IP: 10.0.0.1]{ack id=2}
-  \BA[id=a,snote=IP: 10.67.15.36]{nak id=2}
-  \AB[id=a,snote=IP: 10.67.15.36]{req id=3}
-  \BA[id=a,snote=IP: 10.67.15.36]{ack id=3}
+  \AB[fid=a,snote={IP: 0.0.0.0\\DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{req id=1}
+  \BA[fid=b,snote={IP comp: VJ\\IP: 10.0.0.1}]{req id=1}
+  \AB[fid=b,snote=IP comp: VJ]{rej id=1}
+  \BA[fid=a,snote={DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{rej id=1}
+  \BA[fid=b,snote=IP: 10.0.0.1]{req id=2}
+  \AB[fid=a,snote=IP: 0.0.0.0]{req id=2}
+  \AB[fid=b,snote=IP: 10.0.0.1]{ack id=2}
+  \BA[fid=a,snote=IP: 10.67.15.36]{nak id=2}
+  \AB[fid=a,snote=IP: 10.67.15.36]{req id=3}
+  \BA[fid=a,snote=IP: 10.67.15.36]{ack id=3}
 \end{pktxdiag}
 #+END_SRC
 
@@ -109,7 +109,7 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
 \frame{B}{A}{200 OK}
 \frame{A}{D}{ACK}
 \Xpause{D}
-\frame[id=big,prop=0cm]{D}{A}{Media}
+\frame[fid=big,prop=0cm]{D}{A}{Media}
 \Xpause{D}
 \frame{D}{A}{BYE}
 \frame{A}{D}{200 OK}
