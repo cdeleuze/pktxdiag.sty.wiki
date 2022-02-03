@@ -1,8 +1,11 @@
-The user guide is [[file:/userguide.pdf][here]]
+Here are a few examples of diagrams built with =pktxdiag.sty=.  See
+the user guide ([[file:/userguide.pdf][here]]) for the full documentation.
 
-Here are a few examples of diagrams built with =pktxdiag.sty=.
 
 ** The need for the TCP ~Time-Wait~ state
+
+This example shows the use of application =actions= and protocol
+=states=, a timer, and delayed frames.
 
 #+BEGIN_SRC latex
 \begin{pktxdiag}[state offset=5mm,timer offset=2mm,timeri offset=3mm,width=2cm]
@@ -37,6 +40,10 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
 
 ** IPCP negociation
 
+Shows the use of send and receive notes, and the ability to group
+frames in flows (=fid=) to apply per-flow settings (here, we fade the
+=b= blow).
+
 #+BEGIN_SRC latex
 \begin{pktxdiag}[A,B,width=2.5cm, fade value=0.1, fade=b]
   \AB[fid=a,snote={IP: 0.0.0.0\\DNS1: 0.0.0.0\\DNS2: 0.0.0.0}]{req id=1}
@@ -55,6 +62,9 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
 [[/images/pictures-1.png]]
 
 ** Associating an IP address to its DNS resolver
+
+Note the use of the =\entityname= command to provide multi-line names
+for the entities (names in =entities= keys are not used in this case).
 
 #+BEGIN_SRC latex
   \begin{pktxdiag}[prop=0mm,reply delay=1cm, width=4cm,
@@ -76,8 +86,7 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
   \frame{C}{B}{DNS reply\\tfme6e1sxk5t.target.myrevolver.info\\IN AAAA / A HTTP\_SERVER\_ADDRESS}
   \frame{B}{A}{}
   \frame[rnote={Fetch the resolver\\address associated\\with the
-    target name}]{A}{D}{\texttt{GET
-    http://tfme6e1sxk5t.target.myrevolver.info/}}
+    target name}]{A}{D}{\texttt{GET http://tfme6e1sxk5t.target.myrevolver.info/}}
   \frame{D}{A}{200 Ok}
 \end{pktxdiag}
 #+END_SRC
@@ -85,6 +94,18 @@ Here are a few examples of diagrams built with =pktxdiag.sty=.
 [[/images/pictures-2.png]]
 
 ** SIP Session
+
+Here two /styles/ are defined:
+  - =big= is a /flow style/, derived from the =default= flow style: it
+    uses two arrows of the "latex" shape (=latex-latex=) and uses a thick line width;
+  - =def= is a /label style/, derived from the =labeldefault= label
+    style: it just changes the =sloped= property to that labels are
+    drawn horizontaly.
+
+=def= is applied as the label style for the =main= flow, which is the
+default (ie when no =fid= key is provided), while =big= is applied as
+the flow style for the =big= flow (of which there's only one frame,
+with a null =prop=-agation delay).
 
 #+BEGIN_SRC latex
 \begin{pktxdiag}[width=4cm,reply delay=2mm,send delay=2mm,
