@@ -64,7 +64,7 @@ frames in flows (=fid=) to apply per-flow settings (here, we fade the
 ** Associating an IP address to its DNS resolver
 
 Note the use of the =\entityname= command to provide multi-line names
-for the entities (names in =entities= keys are not used in this case).
+for the entities (names in =entities= key are not used in this case).
 
 #+BEGIN_SRC latex
   \begin{pktxdiag}[prop=0mm,reply delay=1cm, width=4cm,
@@ -99,7 +99,7 @@ Here two /styles/ are defined:
   - =big= is a /flow style/, derived from the =default= flow style: it
     uses two arrows of the "latex" shape (=latex-latex=) and uses a thick line width;
   - =def= is a /label style/, derived from the =labeldefault= label
-    style: it just changes the =sloped= property to that labels are
+    style: it just changes the =sloped= property so that labels are
     drawn horizontaly.
 
 =def= is applied as the label style for the =main= flow, which is the
